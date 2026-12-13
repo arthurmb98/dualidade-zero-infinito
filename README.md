@@ -2,7 +2,7 @@
 
 Programa computacional de Arthur Moura Barbosa.
 
-No estado fundamental da cadeia de Ising com campo transverso, o gap que vai a zero e o alcance da correlação que vai ao infinito descrevem o mesmo ponto. A proposta está em `docs/proposta.html` e `docs/proposta.pdf`. O parecer, escrito depois da busca, fica em `docs/parecer.html` e `docs/parecer.pdf`.
+No estado fundamental da cadeia de Ising com campo transverso, o gap que vai a zero e o alcance da correlação que vai ao infinito descrevem o mesmo ponto. A proposta está em `docs/proposta.html` e `docs/proposta.pdf`. O parecer fica em `docs/parecer.html` e `docs/parecer.pdf`. O artigo com os resultados e as referências está em `docs/artigo.html` e `docs/artigo.pdf`.
 
 ## Cálculo
 

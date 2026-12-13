@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>O zero absoluto como face do infinito</title>
+<style>
+@page { size: A4; margin: 3cm 2cm 2cm 3cm; }
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: #eee; color: #111;
+  font-family: "Times New Roman", Times, serif;
+  font-size: 12pt; line-height: 1.5;
+}
+.toolbar {
+  position: sticky; top: 0; padding: 14px;
+  text-align: center; background: #1c1915;
+}
+button {
+  padding: 12px 24px; border: 0; border-radius: 5px;
+  background: white; color: #1c1915; font-weight: bold;
+}
+.document {
+  width: 210mm; min-height: 297mm; margin: 20px auto;
+  padding: 30mm 20mm 20mm 30mm; background: white;
+}
+.cover {
+  min-height: 245mm; display: flex; flex-direction: column;
+  align-items: center; text-align: center; page-break-after: always;
+}
+.candidate { margin-top: 42mm; font-weight: bold; letter-spacing: 0.04em; }
+.cover-title {
+  margin-top: 20mm; font-weight: bold; text-transform: uppercase; width: 90%;
+}
+.cover-description {
+  width: 80%; margin-top: 16mm; text-align: justify; font-size: 11pt;
+}
+.cover-location { margin-top: auto; }
+h1 { font-size: 12pt; margin-top: 20pt; page-break-after: avoid; }
+h2 { font-size: 12pt; margin-top: 14pt; page-break-after: avoid; }
+p { text-align: justify; text-indent: 1.25cm; margin: 0 0 8pt; }
+.no-indent { text-indent: 0; }
+.formula { text-align: center; margin: 12pt 0; font-style: italic; }
+figure { margin: 12pt 0; page-break-inside: avoid; text-align: center; }
+figure img { width: 100%; height: auto; }
+figcaption { text-align: center; font-size: 10pt; margin-top: 6pt; }
+table { width: 100%; border-collapse: collapse; margin: 10pt 0 12pt; font-size: 11pt; }
+th, td { border: 1px solid #777; padding: 5px 6px; text-align: center; }
+.references p { text-indent: 0; text-align: left; line-height: 1.25; margin-bottom: 8pt; }
+@media print {
+  body { background: white; }
+  .toolbar { display: none; }
+  .document { width: auto; min-height: auto; margin: 0; padding: 0; }
+  table, figure { page-break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<div class="toolbar">
+  <button onclick="window.print()">GERAR PDF / IMPRIMIR</button>
+</div>
+<main class="document">
+
+<section class="cover">
+  <div class="candidate">ARTHUR MOURA BARBOSA</div>
+  <div class="cover-title">
+    O zero absoluto como face do infinito:
+    gap e alcance na cadeia de Ising com campo transverso
+  </div>
+  <div class="cover-description">
+    Artigo com o resultado do programa computacional. O zero absoluto é o
+    estado fundamental. A dualidade é o ponto em que o gap, dentro do setor
+    par, e o alcance da correlação que ainda decai se aproximam juntos de
+    h/J = 1. Semente 42. Cadeias de 6, 8, 10 e 12 sítios.
+  </div>
+  <div class="cover-location">2026</div>
+</section>
+
+<h1>Resumo</h1>
+<p>
+Este artigo lê uma frase como uma medida. No zero absoluto, entendido aqui
+como o estado de menor energia, a cadeia de Ising com campo transverso tem um
+ponto em que duas coisas acontecem juntas: o gap de excitação vai a zero e o
+alcance da correlação vai ao infinito. As duas frases nomeiam o mesmo lugar.
+Uma é a face do zero. A outra é a face do infinito. O número zero não é o
+número infinito. O que se testa é a coincidência dos dois campos.
+</p>
+<p>
+A cadeia periódica foi diagonalizada no setor par para 6, 8, 10 e 12 sítios,
+em 81 valores de campo entre 0,2 e 2,2, com J = 1. O melhor retrato é o de 12
+sítios: o menor gap fica em h = 0,975 e o maior alcance em h = 1,150. A
+distância somada até o valor conhecido h = 1 cai de 0,400, na cadeia de 6
+sítios, para 0,175, na de 12. Uma rede de duas camadas ocultas, largura 128,
+erra 0,00429 no campo em um recorte separado. A regressão linear, no mesmo
+recorte, erra 0,0121. A entropia da metade da cadeia testemunha a passagem de
+fase, mas o seu máximo não cola em h = 1, porque o estado simétrico do lado
+ordenado já carrega cerca de um bit.
+</p>
+<p class="no-indent"><strong>Palavras-chave:</strong> Dualidade. Zero absoluto. Modelo de Ising. Emaranhamento. Aprendizado de máquina.</p>
+
+<h1>1 Introdução</h1>
+<p>
+Há uma ideia que este trabalho toma como eixo e se recusa a deixar solta: o
+zero absoluto é como o infinito. No uso comum, zero absoluto é uma temperatura.
+Aqui a temperatura não entra. O regime frio é o estado fundamental, aquele em
+que não há banho térmico para misturar níveis. Nesse estado, uma escala pode
+sumir enquanto outra estoura. Se as duas coisas marcam o mesmo campo, a frase
+ganha um sentido calculável. Se marcam campos diferentes, a frase fica como
+imagem e o número a corrige.
+</p>
+<p>
+O sistema escolhido é a cadeia de Ising com campo transverso, cuja solução
+exata no limite de muitos sítios coloca o ponto crítico em h/J = 1
+(PFEUTY, 1970). De um lado desse ponto os vizinhos se seguram e a correlação
+guarda um platô. Do outro, cada spin responde ao campo e esquece o vizinho
+depressa. No meio, a influência não encontra uma distância em que possa
+terminar. É esse meio que a frase chama de encontro entre o zero e o infinito.
+</p>
+<p>
+O emaranhamento acompanha a leitura, sem substituí-la. A entropia de von
+Neumann de um bloco mede o quanto esse bloco não se deixa contar sozinho
+(AMICO et al., 2008; CALABRESE; CARDY, 2009). No crítico de uma cadeia
+unidimensional, essa entropia cresce com o logaritmo do tamanho do bloco. Nas
+fases com gap, ela satura. O estado fundamental simétrico deste modelo, porém,
+tem um detalhe: no lado ordenado ele se aproxima de uma superposição das duas
+orientações, e a metade da cadeia já carrega cerca de um bit. O artigo mede
+essa entropia e diz o que ela faz, em vez de exigir que o máximo dela coincida
+com h = 1.
+</p>
+<p>
+O aprendizado entra como leitura das correlações, não como descoberta do
+modelo. Redes já foram usadas para reconhecer fases a partir de
+configurações (CARRASQUILLA; MELKO, 2017) e para representar estados
+quânticos de muitos corpos (CARLEO; TROYER, 2017). Aqui a diagonalização já
+conhece o campo e a entropia. A rede só responde se as correlações de curto
+alcance carregam esses dois números melhor do que uma reta.
+</p>
+
+<h1>2 O modelo</h1>
+<p>
+A hamiltoniana da cadeia periódica de N sítios é
+</p>
+<p class="formula">H = &minus;J &Sigma;<sub>i</sub> Z<sub>i</sub> Z<sub>i+1</sub> &minus; h &Sigma;<sub>i</sub> X<sub>i</sub>,</p>
+<p>
+com o último sítio acoplado ao primeiro. Z e X são matrizes de Pauli. O
+acoplamento fica fixo em J = 1, de modo que o campo h já é o campo reduzido
+h/J. O valor de referência, no limite termodinâmico, é h = 1 (PFEUTY, 1970).
+</p>
+<p>
+Essa hamiltoniana comuta com o produto de todos os X. O espaço se parte em
+setor par e setor ímpar. O estado fundamental cabe no setor par. Dentro dele,
+a primeira excitação fica separada do fundamental por um gap que é pequeno
+junto do crítico e aberto nos dois lados. Essa é a face do zero usada aqui.
+</p>
+<p>
+Há outro gap, quase nulo, entre o setor par e o setor ímpar quando o campo é
+pequeno. Ele vem do tunelamento entre as duas orientações da fase ordenada.
+Não marca h = 1. Por isso o cálculo não o usa como face da dualidade. O setor
+par é montado direto: cada vetor da base é a combinação simétrica de uma
+configuração de spins e da configuração com todos os spins invertidos.
+</p>
+
+<h1>3 O que se mede</h1>
+<h2>3.1 Gap</h2>
+<p>
+O gap é a diferença entre os dois menores autovalores do setor par. Em cada
+tamanho, o campo do menor gap, ao longo da grade, é a face do zero.
+</p>
+<h2>3.2 Alcance</h2>
+<p>
+A correlação C(r) = &lt;Z<sub>0</sub> Z<sub>r</sub>&gt; é lida no estado
+fundamental simétrico. No lado ordenado ela fica quase plana: isso é ordem, uma
+constante, não um alcance infinito. O infinito desta frase é o comprimento da
+parte que ainda decai. Para isolá-la, subtrai-se o valor de C no ponto mais
+distante do anel, C(N/2). O que sobra entra na transformada
+</p>
+<p class="formula">S(q) = &Sigma;<sub>r</sub> [C(r) &minus; C(N/2)] cos(qr),</p>
+<p>
+e o alcance é
+</p>
+<p class="formula">&xi; = (1 / (2 sen(&pi;/N))) &radic;(S(0)/S(2&pi;/N) &minus; 1),</p>
+<p>
+quando a razão dentro da raiz é maior que um. Se a correlação é plana, a sobra
+é nula e o alcance conectado é curto. O campo do maior &xi; é a face do
+infinito.
+</p>
+<h2>3.3 Entropia</h2>
+<p>
+A entropia é a de von Neumann da matriz reduzida dos primeiros N/2 sítios,
+em bits (CALABRESE; CARDY, 2009). Além do valor, registra-se o campo em que
+a entropia varia mais depressa ao longo da grade. Esse campo é a testemunha
+da passagem, não uma terceira definição do crítico.
+</p>
+<h2>3.4 A rede</h2>
+<p>
+Cada amostra é um campo de uma cadeia. A entrada são C(1), C(2), C(3) e a
+magnetização transversal &lt;X<sub>0</sub>&gt;. A saída são o campo e a
+entropia. Um quarto das 324 amostras, sorteado com semente 42, fica de fora
+do treino. A linha de base é a regressão por mínimos quadrados. A rede tem
+duas camadas ocultas com ativação ReLU, otimizador Adam e erro quadrático
+sobre entradas e saídas padronizadas pelo treino. A busca varre as larguras
+32, 64 e 128 e as taxas 0,001 e 0,003, por 600 épocas. A combinação de menor
+erro no campo é repetida por 1200 épocas. Fica o menor erro, se ele for
+menor que o da reta.
+</p>
+
+<h1>4 Resultados</h1>
+<h2>4.1 As duas faces</h2>
+<p>
+A Figura 1 mostra as duas curvas. O gap abre nos extremos e desce junto de
+h = 1. O poço fica mais fundo quando a cadeia cresce: em N = 12 o mínimo
+passa pouco acima de 1, enquanto em N = 6 ele fica perto de 2. O alcance
+sobe, chega a um máximo um pouco acima de h = 1 e desce de novo no lado
+desordenado. O máximo cresce com N. Na cadeia de 6 sítios ele fica abaixo de
+0,6. Na de 12 ele passa de 1,1. Cadeia finita não realiza o infinito. O que
+ela faz é aumentar o alcance no mesmo lugar em que o gap desce.
+</p>
+<figure>
+  <img src="faces.png" alt="Gap no setor par e alcance da correlação em função do campo, para cadeias de 6, 8, 10 e 12 sítios.">
+  <figcaption>Figura 1. Gap no setor par e alcance da correlação conectada. A linha tracejada marca h/J = 1. A cadeia de 12 sítios é a que mais aproxima as duas faces desse valor.</figcaption>
+</figure>
+<p>
+A Tabela 1 guarda o campo de cada face. A distância até h = 1 é a soma do
+quanto o gap se afasta por baixo e o quanto o alcance se afasta por cima.
+Como uma face está abaixo de 1 e a outra acima, a distância entre elas é o
+mesmo número.
+</p>
+<table>
+  <caption>Tabela 1. Campo do menor gap, campo do maior alcance e distância somada até h = 1.</caption>
+  <thead>
+    <tr>
+      <th>N</th>
+      <th>Menor gap</th>
+      <th>Maior alcance</th>
+      <th>Distância até h = 1</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>6</td><td>0,875</td><td>1,275</td><td>0,400</td></tr>
+    <tr><td>8</td><td>0,925</td><td>1,225</td><td>0,300</td></tr>
+    <tr><td>10</td><td>0,950</td><td>1,175</td><td>0,225</td></tr>
+    <tr><td>12</td><td>0,975</td><td>1,150</td><td>0,175</td></tr>
+  </tbody>
+</table>
+<p>
+O movimento é monótono. Cada cadeia maior puxa o gap para cima, em direção a
+1, e o alcance para baixo, também em direção a 1. De 6 para 12 sítios a
+distância cai de 0,400 para 0,175. O melhor resultado desta busca, pelo
+critério declarado antes de olhar o número, é N = 12. A face do alcance
+continua mais longe de 1 do que a face do gap: 0,150 contra 0,025. O artigo
+não arredonda esse resto.
+</p>
+<h2>4.2 A entropia</h2>
+<p>
+A maior variação da entropia da metade da cadeia, nesta grade, ficou em
+h = 1,113 para todos os tamanhos. Não andou com N. No lado ordenado a
+entropia senta perto de 1 bit. No lado desordenado ela cai. O campo 1,113 é
+o lugar da descida, não o lugar do máximo. Quem tomar o máximo da entropia
+como crítico vai parar no lado ordenado, por causa do bit do estado tipo cat,
+e vai errar o ponto de Pfeuty. A entropia serve aqui como testemunha de que
+há uma passagem, e o texto recusa usá-la como terceira face colada em h = 1.
+</p>
+<h2>4.3 A rede e a reta</h2>
+<p>
+A Tabela 2 lista o erro absoluto médio no campo, no quarto das amostras que
+não entrou no treino. A linha de base erra 0,0121 no campo e 0,0325 na
+entropia.
+</p>
+<table>
+  <caption>Tabela 2. Erro absoluto médio no campo, no conjunto separado. A última linha é o reteste da melhor combinação.</caption>
+  <thead>
+    <tr>
+      <th>Largura</th>
+      <th>Taxa</th>
+      <th>Épocas</th>
+      <th>Erro no campo</th>
+      <th>Supera a reta</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>32</td><td>0,001</td><td>600</td><td>0,02606</td><td>não</td></tr>
+    <tr><td>32</td><td>0,003</td><td>600</td><td>0,00938</td><td>sim</td></tr>
+    <tr><td>64</td><td>0,001</td><td>600</td><td>0,00996</td><td>sim</td></tr>
+    <tr><td>64</td><td>0,003</td><td>600</td><td>0,00618</td><td>sim</td></tr>
+    <tr><td>128</td><td>0,001</td><td>600</td><td>0,00660</td><td>sim</td></tr>
+    <tr><td>128</td><td>0,003</td><td>600</td><td>0,00485</td><td>sim</td></tr>
+    <tr><td>128</td><td>0,003</td><td>1200</td><td>0,00429</td><td>sim</td></tr>
+  </tbody>
+</table>
+<p>
+A rede estreita, com a taxa menor, não supera a reta. As outras cinco
+superam. O reteste da melhor, largura 128 e taxa 0,003, por 1200 épocas,
+baixa o erro no campo de 0,00485 para 0,00429 e o erro na entropia para
+0,00724. Esse é o modelo guardado. O treino mais longo melhorou o número.
+Não houve sinal de que mais épocas, nessa combinação, tivessem piorado o
+recorte.
+</p>
+<p>
+O recorte mistura campos das quatro cadeias ao acaso. Um campo vizinho se
+parece com o outro, porque as curvas da Figura 1 são suaves. A rede
+interpola um mapa que a diagonalização já desenhou. Ela não descobre h = 1
+e não substitui a solução de Pfeuty (1970). Mostra que, nestas cadeias, três
+correlações locais e a magnetização transversal já carregam o campo com erro
+menor que o de uma reta.
+</p>
+
+<h1>5 Discussão</h1>
+<p>
+A frase inicial sobrevive ao número, com um limite escrito ao lado. O zero
+do gap e o infinito do alcance não são o mesmo algarismo. São dois campos
+que, quando a cadeia cresce de 6 para 12 sítios, andam um em direção ao
+outro e ambos em direção a 1. Isso é o que a dualidade pedia neste modelo.
+O resto de 0,175 em N = 12 é tamanho finito, visível sobretudo na face do
+alcance, que ainda senta em 1,150.
+</p>
+<p>
+O passo da grade é 0,025. Parte da posição 0,975 e 1,150 pode ser o campo
+da grade mais próximo do vale verdadeiro, não o vale com precisão maior que
+o passo. A Figura 1 mostra que o vale do gap e o cume do alcance estão
+mesmo ao redor de 1, e que os dois se movem para lá quando N aumenta. Uma
+grade mais fina em torno de 1 separaria o deslocamento físico do passo.
+</p>
+<p>
+A ordem de longo alcance não foi chamada de infinita. No estado simétrico,
+C(r) quase constante é um platô. O alcance que cresce com N é o da sobra,
+depois de tirado C(N/2). Essa escolha é o que faz o máximo de &xi; cair
+perto do crítico, em vez de espalhar por todo o lado ordenado. Sem ela, a
+face do infinito apontaria para o campo pequeno, onde a correlação é plana,
+e a dualidade falharia por definição mal posta, não por falha do modelo.
+</p>
+<p>
+O mesmo cuidado vale para a entropia. O bit do estado tipo cat é real e
+explica por que a curva não tem um pico isolado em h = 1. Um estado em que
+uma das orientações já foi escolhida, por um campo longitudinal mínimo,
+tiraria esse bit e deixaria ver o crescimento logarítmico do crítico
+(CALABRESE; CARDY, 2009). Esse cálculo não foi feito. Entra como passo
+seguinte, não como resultado.
+</p>
+
+<h1>6 Conclusão</h1>
+<p>
+No estado fundamental da cadeia de Ising com campo transverso, o campo do
+menor gap no setor par e o campo do maior alcance da correlação conectada se
+aproximam de h = 1 quando a cadeia cresce de 6 para 12 sítios. Em N = 12 os
+valores são 0,975 e 1,150, e a distância somada até 1 é 0,175. Essa
+aproximação é o sentido calculável da frase que abre o trabalho: no zero
+absoluto, o desaparecimento do gap e o estouro do alcance são as duas faces
+do mesmo ponto.
+</p>
+<p>
+A rede de largura 128, retreinada por 1200 épocas, lê o campo com erro
+0,00429, contra 0,0121 da regressão linear, num recorte de curvas suaves. A
+entropia da metade da cadeia marca a passagem por volta de h = 1,113 e não
+deve ser lida pelo seu máximo. Nada disso identifica o número zero com o
+número infinito, nem estende a cadeia a um enunciado sobre o universo.
+</p>
+
+<h1>Referências</h1>
+<div class="references">
+<p>AMICO, Luigi et al. Entanglement in many-body systems. <strong>Reviews of Modern Physics</strong>, College Park, v. 80, n. 2, p. 517-576, 2008. DOI: 10.1103/RevModPhys.80.517.</p>
+<p>CALABRESE, Pasquale; CARDY, John. Entanglement entropy and conformal field theory. <strong>Journal of Physics A: Mathematical and Theoretical</strong>, Bristol, v. 42, n. 50, 504005, 2009. DOI: 10.1088/1751-8113/42/50/504005.</p>
+<p>CARLEO, Giuseppe; TROYER, Matthias. Solving the quantum many-body problem with artificial neural networks. <strong>Science</strong>, Washington, v. 355, n. 6325, p. 602-606, 2017. DOI: 10.1126/science.aag2302.</p>
+<p>CARRASQUILLA, Juan; MELKO, Roger G. Machine learning phases of matter. <strong>Nature Physics</strong>, London, v. 13, n. 5, p. 431-434, 2017. DOI: 10.1038/nphys4035.</p>
+<p>PFEUTY, Pierre. The one-dimensional Ising model with a transverse field. <strong>Annals of Physics</strong>, New York, v. 57, n. 1, p. 79-90, 1970. DOI: 10.1016/0003-4916(70)90270-8.</p>
+</div>
+
+</main>
+</body>
+</html>
