@@ -1,0 +1,3 @@
+[console_scripts]
+dualidade-api = dualidade.api:main
+dualidade-run = dualidade.experiment:main

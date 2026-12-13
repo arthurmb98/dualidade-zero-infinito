@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parecer: o que o cálculo mostrou</title>
+<style>
+@page { size: A4; margin: 3cm 2cm 2cm 3cm; }
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: #eee; color: #111;
+  font-family: "Times New Roman", Times, serif;
+  font-size: 12pt; line-height: 1.5;
+}
+.toolbar {
+  position: sticky; top: 0; padding: 14px;
+  text-align: center; background: #1c1915;
+}
+button {
+  padding: 12px 24px; border: 0; border-radius: 5px;
+  background: white; color: #1c1915; font-weight: bold;
+}
+.document {
+  width: 210mm; min-height: 297mm; margin: 20px auto;
+  padding: 30mm 20mm 20mm 30mm; background: white;
+}
+.cover {
+  min-height: 245mm; display: flex; flex-direction: column;
+  align-items: center; text-align: center; page-break-after: always;
+}
+.candidate { margin-top: 48mm; font-weight: bold; letter-spacing: 0.04em; }
+.cover-title {
+  margin-top: 22mm; font-weight: bold; text-transform: uppercase; width: 88%;
+}
+.cover-description {
+  width: 78%; margin-top: 16mm; text-align: justify; font-size: 11pt;
+}
+.cover-location { margin-top: auto; }
+h1 { font-size: 12pt; margin-top: 22pt; page-break-after: avoid; }
+p { text-align: justify; text-indent: 1.25cm; margin: 0 0 8pt; }
+.no-indent { text-indent: 0; }
+table { width: 100%; border-collapse: collapse; margin: 12pt 0 14pt; font-size: 11pt; }
+th, td { border: 1px solid #777; padding: 6px; text-align: center; }
+.references p { text-indent: 0; text-align: left; line-height: 1.25; margin-bottom: 8pt; }
+@media print {
+  body { background: white; }
+  .toolbar { display: none; }
+  .document { width: auto; min-height: auto; margin: 0; padding: 0; }
+  table { page-break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<div class="toolbar">
+  <button onclick="window.print()">GERAR PDF / IMPRIMIR</button>
+</div>
+<main class="document">
+
+<section class="cover">
+  <div class="candidate">ARTHUR MOURA BARBOSA</div>
+  <div class="cover-title">
+    Parecer sobre a dualidade entre o zero e o infinito
+    na cadeia de Ising com campo transverso
+  </div>
+  <div class="cover-description">
+    Leitura dos números obtidos na busca fechada: cadeias de 6, 8, 10 e 12 sítios,
+    gap no setor par, alcance da correlação conectada, e uma rede pequena
+    comparada a uma regressão linear. Semente 42.
+  </div>
+  <div class="cover-location">2026</div>
+</section>
+
+<h1>1 O que foi medido</h1>
+<p>
+O objeto é o estado fundamental da cadeia periódica, o regime que este trabalho
+chama de zero absoluto: não há temperatura, só o estado de menor energia. A
+hamiltoniana é a de Pfeuty (1970), com J = 1. A face do zero é o menor gap
+dentro do setor par. A face do infinito é o maior alcance da correlação depois
+de retirado o platô de longa distância. O valor de referência, no limite de
+muitos sítios, é h = 1.
+</p>
+<p>
+A varredura usou 81 campos entre 0,2 e 2,2. Para cada tamanho, o escore é a
+soma das distâncias dessas duas faces até h = 1. Vence o menor escore. A rede
+lê três correlações de curto alcance e a magnetização transversal, e devolve o
+campo e a entropia. Ela só fica com o lugar de melhor modelo se o erro absoluto
+médio no campo, num recorte de um quarto das amostras, for menor que o da
+regressão linear treinada no mesmo recorte.
+</p>
+
+<h1>2 As duas faces se aproximam</h1>
+<p>
+O melhor retrato, dentro desta busca, é a cadeia de 12 sítios. O menor gap
+ficou em h = 0,975. O maior alcance ficou em h = 1,150. A distância somada até
+o valor conhecido é 0,175. Como uma face está abaixo de 1 e a outra acima, a
+distância entre elas é o mesmo número.
+</p>
+<table>
+  <thead>
+    <tr><th>N</th><th>Campo do menor gap</th><th>Campo do maior alcance</th><th>Distância até h = 1</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>6</td><td>0,875</td><td>1,275</td><td>0,400</td></tr>
+    <tr><td>8</td><td>0,925</td><td>1,225</td><td>0,300</td></tr>
+    <tr><td>10</td><td>0,950</td><td>1,175</td><td>0,225</td></tr>
+    <tr><td>12</td><td>0,975</td><td>1,150</td><td>0,175</td></tr>
+  </tbody>
+</table>
+<p>
+A tabela é o resultado ótimo desta busca, e ele tem uma direção clara. Cada
+cadeia maior puxa as duas faces para mais perto de 1, e uma para mais perto da
+outra. De 6 para 12 sítios a distância cai de 0,400 para 0,175. O infinito não
+aparece como um número sem fim. Aparece como um alcance que cresce quando o
+gap, no mesmo estado, se aproxima do zero do ponto crítico. Isso é o que a
+frase inicial pedia que o cálculo mostrasse, e o cálculo mostrou, com a ressalva
+do tamanho finito.
+</p>
+<p>
+A face do alcance continua um pouco acima de 1, mais do que a face do gap fica
+abaixo. A cadeia de 12 sítios ainda é curta para o alcance. O parecer não
+arredonda esse deslocamento para zero.
+</p>
+
+<h1>3 A entropia não cola no mesmo ponto</h1>
+<p>
+A entropia de von Neumann da metade da cadeia, em bits, foi medida no estado
+simétrico (CALABRESE; CARDY, 2009; AMICO et al., 2008). No lado ordenado ela
+senta perto de 1 bit, porque esse estado se aproxima de uma superposição das
+duas orientações, um estado tipo cat. No lado desordenado ela cai. A maior
+variação ao longo do campo, nesta grade, ficou em h = 1,113 para todos os
+tamanhos. Não andou com N.
+</p>
+<p>
+Por isso a entropia entra como testemunha da passagem de uma fase à outra, e
+não como uma terceira face colada no crítico. Quem procurar o máximo da
+entropia vai encontrá-lo no lado ordenado, por causa daquele bit, e não em
+h = 1. Dizer o contrário seria forçar o número. Uma medida que isole o
+crescimento logarítmico do crítico, num estado em que a simetria já foi
+escolhida, fica para um passo seguinte.
+</p>
+
+<h1>4 O que a rede aprendeu</h1>
+<p>
+Havia 324 amostras, as quatro cadeias juntas. A primeira passada treinou seis
+redes: as larguras 32, 64 e 128, cada uma com as taxas 0,001 e 0,003, por 600
+épocas. A rede estreita, com a taxa menor, errou 0,026 no campo e não superou
+a linha, que erra 0,0121. As outras cinco superaram. A melhor dessa passada,
+largura 128 e taxa 0,003, errou 0,00485.
+</p>
+<p>
+O reteste repetiu essa combinação por 1200 épocas. O erro no campo caiu para
+0,00429. O erro na entropia caiu para 0,00724, contra 0,0325 da regressão
+linear. Essa rede é o modelo guardado. O critério de parada foi cumprido: ela
+erra menos que a linha, e o treino mais longo melhorou o número em vez de
+piorá-lo.
+</p>
+<p>
+Convém não inflar o que isso significa. O recorte separa campos ao acaso dentro
+das mesmas curvas suaves. Um campo vizinho se parece com o outro. A rede
+interpola um mapa que a diagonalização já desenhou. Ela não descobre o ponto
+crítico de Pfeuty, e não substitui a solução conhecida (CARLEO; TROYER, 2017;
+CARRASQUILLA; MELKO, 2017). Mostra que as correlações de curto alcance, nestas
+cadeias, já carregam o campo e a entropia com erro pequeno.
+</p>
+
+<h1>5 O que este parecer não afirma</h1>
+<p>
+Não afirma que zero e infinito são o mesmo número. Não afirma que a cadeia
+descreve o universo, um horizonte ou uma consciência. Não afirma que 12 sítios
+realizaram o limite termodinâmico. Afirma, com os números acima, que no estado
+fundamental as duas faces caminham juntas para h = 1 quando a cadeia cresce, e
+que uma rede pequena lê o campo melhor do que uma reta, neste recorte.
+</p>
+
+<h1>6 Propostas seguintes</h1>
+<p class="no-indent">a) Aumentar a cadeia com um método que não monte a matriz inteira, para ver se a distância até h = 1 continua caindo depois de 12 sítios e se o alcance segue crescendo.</p>
+<p class="no-indent">b) Medir a entropia num estado com um campo longitudinal mínimo, já escolhida uma face ordenada, para procurar o crescimento logarítmico do crítico sem o bit do estado tipo cat.</p>
+<p class="no-indent">c) Trocar o recorte da rede: treinar nas cadeias menores e pedir o campo da cadeia de 12 sítios, em vez de misturar todas. Aí o erro deixa de ser uma interpolação da mesma curva.</p>
+<p class="no-indent">d) Repetir a varredura com uma grade mais fina só em torno de h = 1, para separar o que é deslocamento físico do que é o passo de 0,025 entre campos vizinhos.</p>
+
+<h1>Referências</h1>
+<div class="references">
+<p>AMICO, Luigi et al. Entanglement in many-body systems. <strong>Reviews of Modern Physics</strong>, College Park, v. 80, n. 2, p. 517-576, 2008. DOI: 10.1103/RevModPhys.80.517.</p>
+<p>CALABRESE, Pasquale; CARDY, John. Entanglement entropy and conformal field theory. <strong>Journal of Physics A: Mathematical and Theoretical</strong>, Bristol, v. 42, n. 50, 504005, 2009. DOI: 10.1088/1751-8113/42/50/504005.</p>
+<p>CARLEO, Giuseppe; TROYER, Matthias. Solving the quantum many-body problem with artificial neural networks. <strong>Science</strong>, Washington, v. 355, n. 6325, p. 602-606, 2017. DOI: 10.1126/science.aag2302.</p>
+<p>CARRASQUILLA, Juan; MELKO, Roger G. Machine learning phases of matter. <strong>Nature Physics</strong>, London, v. 13, n. 5, p. 431-434, 2017. DOI: 10.1038/nphys4035.</p>
+<p>PFEUTY, Pierre. The one-dimensional Ising model with a transverse field. <strong>Annals of Physics</strong>, New York, v. 57, n. 1, p. 79-90, 1970. DOI: 10.1016/0003-4916(70)90270-8.</p>
+</div>
+
+</main>
+</body>
+</html>

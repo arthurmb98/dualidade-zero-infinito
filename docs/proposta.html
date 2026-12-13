@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>O zero absoluto como face do infinito</title>
+<style>
+@page { size: A4; margin: 3cm 2cm 2cm 3cm; }
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: #eee; color: #111;
+  font-family: "Times New Roman", Times, serif;
+  font-size: 12pt; line-height: 1.5;
+}
+.toolbar {
+  position: sticky; top: 0; padding: 14px;
+  text-align: center; background: #1c1915;
+}
+button {
+  padding: 12px 24px; border: 0; border-radius: 5px;
+  background: white; color: #1c1915; font-weight: bold;
+}
+.document {
+  width: 210mm; min-height: 297mm; margin: 20px auto;
+  padding: 30mm 20mm 20mm 30mm; background: white;
+}
+.cover {
+  min-height: 245mm; display: flex; flex-direction: column;
+  align-items: center; text-align: center; page-break-after: always;
+}
+.candidate { margin-top: 48mm; font-weight: bold; letter-spacing: 0.04em; }
+.cover-title {
+  margin-top: 22mm; font-weight: bold; text-transform: uppercase;
+  width: 90%;
+}
+.cover-description {
+  width: 78%; margin-top: 16mm; text-align: justify; font-size: 11pt;
+}
+.cover-location { margin-top: auto; }
+h1 { font-size: 12pt; margin-top: 22pt; page-break-after: avoid; }
+h2 { font-size: 12pt; margin-top: 16pt; page-break-after: avoid; }
+p { text-align: justify; text-indent: 1.25cm; margin: 0 0 8pt; }
+.no-indent { text-indent: 0; }
+.formula { text-align: center; margin: 12pt 0; font-style: italic; }
+.references p { text-indent: 0; text-align: left; line-height: 1.25; margin-bottom: 8pt; }
+@media print {
+  body { background: white; }
+  .toolbar { display: none; }
+  .document { width: auto; min-height: auto; margin: 0; padding: 0; }
+}
+</style>
+</head>
+<body>
+<div class="toolbar">
+  <button onclick="window.print()">GERAR PDF / IMPRIMIR</button>
+</div>
+<main class="document">
+
+<section class="cover">
+  <div class="candidate">ARTHUR MOURA BARBOSA</div>
+  <div class="cover-title">
+    O zero absoluto como face do infinito:
+    dualidade no modelo de Ising com campo transverso
+  </div>
+  <div class="cover-description">
+    Proposta de um programa computacional. O texto lê um fato do modelo,
+    o fechamento do gap no mesmo lugar em que o alcance da correlação cresce,
+    como dualidade entre o zero e o infinito. Não identifica instituição.
+  </div>
+  <div class="cover-location">2026</div>
+</section>
+
+<h1>Resumo</h1>
+<p>
+No zero absoluto não há temperatura para mascarar o estado de menor energia.
+Nessa condição, a cadeia de Ising com campo transverso tem um ponto conhecido:
+quando o campo iguala o acoplamento entre vizinhos, o gap de energia vai a zero
+e o comprimento de correlação vai ao infinito. As duas frases descrevem o mesmo
+evento. Uma é a face do zero. A outra é a face do infinito. A proposta trata
+essa coincidência como a ideia central e a submete a um cálculo, não a uma
+metáfora solta.
+</p>
+<p>
+O programa diagonaliza a cadeia periódica, mede o gap no setor de paridade do
+estado fundamental, mede o alcance da correlação conectada e a entropia de
+emaranhamento da metade da cadeia, e treina uma rede pequena para estimar o
+campo a partir das correlações. O resultado ótimo é fechado: entre cadeias de
+6, 8, 10 e 12 sítios, fica a que mais aproxima as duas faces do valor conhecido
+h/J = 1, desde que a rede erre menos que uma regressão linear. O que não
+melhorar com o tamanho entra no parecer como achado, não como derrota escondida.
+</p>
+<p class="no-indent"><strong>Palavras-chave:</strong> Dualidade. Zero absoluto. Modelo de Ising. Emaranhamento. Aprendizado de máquina.</p>
+
+<h1>1 Introdução</h1>
+<p>
+Há uma frase que este trabalho toma como eixo: o zero absoluto é como o
+infinito. Ela não afirma que o número zero é o número infinito. Afirma que,
+no estado fundamental de um sistema simples, o desaparecimento de uma escala
+e o estouro de outra acontecem juntos. O zero da energia de excitação e o
+infinito do alcance são duais. Quem vê um, está no lugar do outro.
+</p>
+<p>
+O modelo que torna essa frase calculável é a cadeia de Ising com campo
+transverso, resolvida de forma exata por Pfeuty (1970). Com acoplamento J
+entre vizinhos e campo h que tenta alinhar cada spin na direção transversal,
+o ponto crítico no limite de muitos sítios fica em h/J = 1. Dos dois lados
+desse ponto o sistema é diferente. De um lado, os vizinhos se seguram e a
+cadeia guarda ordem a longa distância. Do outro, cada spin responde ao campo
+e esquece o vizinho depressa. No meio, a influência de um spin sobre o outro
+não encontra uma distância em que possa terminar.
+</p>
+<p>
+O zero absoluto entra porque o objeto do cálculo é o estado fundamental, não
+um banho térmico. Temperatura zero, aqui, quer dizer: olhamos o estado de
+menor energia, onde a dualidade não é lavada por flutuação térmica. É nesse
+estado que o gap e o alcance podem ser nomeados sem mistura.
+</p>
+<p>
+A entropia de emaranhamento acompanha a leitura. Num bloco da cadeia, ela
+mede o quanto o pedaço não se deixa descrever sozinho (CALABRESE; CARDY, 2009;
+AMICO et al., 2008). No estado fundamental simétrico, o lado ordenado se
+aproxima de um estado tipo cat, e a entropia da metade da cadeia senta perto
+de um bit. No lado desordenado, a entropia cai. O crítico é o lugar em que a
+entropia passa de um regime ao outro, e em que, para cadeias maiores, o
+crescimento logarítmico com o tamanho se torna a assinatura. Por isso a
+entropia entra como testemunha, e o texto explica o que ela faz em cada fase,
+em vez de forçar um máximo único onde a física do estado simétrico não o põe.
+</p>
+
+<h1>2 O que a dualidade quer dizer neste cálculo</h1>
+<p>
+A hamiltoniana da cadeia periódica de N sítios é
+</p>
+<p class="formula">H = &minus;J &Sigma; Z<sub>i</sub> Z<sub>i+1</sub> &minus; h &Sigma; X<sub>i</sub>.</p>
+<p>
+Z e X são as matrizes de Pauli. O último sítio acopla ao primeiro. O programa
+fixa J = 1 e varia h. O valor de referência continua sendo h = 1.
+</p>
+<p>
+A face do zero é o gap no setor de paridade do estado fundamental. A
+hamiltoniana comuta com o produto de todos os X. O estado fundamental cabe
+no setor par. Dentro desse setor, a diferença entre a primeira excitação e o
+fundamental é positiva dos dois lados do crítico e encolhe junto dele. Essa
+escolha evita confundir o zero da dualidade com o tunelamento quase nulo
+entre as duas orientações da fase ordenada, que é outro fenômeno e não marca
+h = 1.
+</p>
+<p>
+A face do infinito é o comprimento de correlação da parte que decai. A
+correlação C(r) = &lt;Z<sub>0</sub> Z<sub>r</sub>&gt; no estado fundamental
+simétrico fica quase plana quando há ordem de longo alcance. Plano não é
+infinito: é uma constante. O infinito da proposta é o alcance da sobra
+C(r) &minus; C(N/2), que no crítico demora a cair e, no limite de muitos
+sítios, não cabe mais na cadeia. Nos dois extremos, ordenado fundo e
+desordenado fundo, essa sobra cai depressa.
+</p>
+<p>
+A dualidade, operacionalmente, é a proximidade entre o campo do menor gap e
+o campo do maior alcance. Quanto mais os dois campos se aproximam de 1, e um
+do outro, mais a frase inicial se sustenta no número.
+</p>
+
+<h1>3 Objetivos</h1>
+<h2>3.1 Objetivo geral</h2>
+<p>
+Mostrar, por diagonalização exata e por um modelo de aprendizado, que no
+estado fundamental da cadeia de Ising transversa o fechamento do gap e o
+crescimento do alcance descrevem o mesmo ponto.
+</p>
+<h2>3.2 Objetivos específicos</h2>
+<p class="no-indent">a) Diagonalizar a cadeia periódica para N = 6, 8, 10 e 12 e obter o estado fundamental do setor par.</p>
+<p class="no-indent">b) Medir gap, correlação, comprimento de correlação conectado e entropia de von Neumann da metade da cadeia, ao longo de um intervalo de campo que cobre os dois lados de h = 1.</p>
+<p class="no-indent">c) Estimar o campo de cada face e guardar a cadeia em que as faces mais se aproximam do valor conhecido.</p>
+<p class="no-indent">d) Treinar uma rede neural pequena para estimar o campo e a entropia a partir das correlações de curta distância, e compará-la a uma regressão linear no mesmo recorte.</p>
+<p class="no-indent">e) Expor as curvas, a simulação da cadeia e os três casos (ordenado, crítico, desordenado) numa página, com uma API que serve os números do experimento.</p>
+
+<h1>4 Método</h1>
+<p>
+A diagonalização é densa no setor par quando a matriz cabe com folga, e
+esparsa, restrita aos dois menores autovalores, na cadeia de 12 sítios. O
+setor par é montado diretamente: cada vetor da base é a combinação simétrica
+de uma configuração e da configuração com todos os spins invertidos. Assim o
+gap medido já nasce dentro do setor certo.
+</p>
+<p>
+O comprimento de correlação sai de um ajuste linear do logaritmo da
+correlação conectada contra a distância. Se a correlação é plana, o ajuste
+não inventa um alcance enorme: registra que a sobra é nula e o alcance
+conectado é curto. O alcance só cresce quando a sobra existe e demora a
+cair. A entropia é a de von Neumann da matriz reduzida da metade da cadeia,
+em bits.
+</p>
+<p>
+O aprendizado usa as correlações nos três primeiros vizinhos e a magnetização
+transversal como entrada. A saída é o campo e a entropia. A rede tem duas
+camadas ocultas e largura escolhida numa busca curta, com semente fixa. A
+linha de base é a regressão linear por mínimos quadrados, treinada no mesmo
+recorte e avaliada no mesmo conjunto separado. A rede só entra como melhor
+modelo se o erro absoluto médio no campo for menor que o da linha de base.
+</p>
+<p>
+O desenho da cadeia na página usa um campo longitudinal fraco, só para
+escolher uma das duas faces ordenadas e deixar o alinhamento visível. As
+curvas de gap e de alcance continuam as do estado simétrico. O campo fraco
+não redefine o ponto crítico. Ele só torna a figura legível, porque no estado
+simétrico cada sítio tem probabilidade um meio de apontar para cima.
+</p>
+<p>
+O precedente de usar aprendizado para ler fase em modelos de spin é conhecido
+(CARRASQUILLA; MELKO, 2017; CARLEO; TROYER, 2017). Aqui a rede não descobre
+o modelo. Ela verifica se as correlações locais já carregam o campo e a
+entropia que a diagonalização mediu. Se carregar pouco, o parecer diz isso.
+</p>
+
+<h1>5 Critério de parada</h1>
+<p>
+A busca não fica aberta. Para cada tamanho, o escore é a soma das distâncias
+do campo do menor gap e do campo do maior alcance até h = 1. Vence o menor
+escore. Em seguida a rede é reentrenada em algumas larguras e taxas. Fica a
+de menor erro no conjunto separado, se ela superar a regressão linear. Os
+testes automáticos cobrem os limites: energia igual a menos N quando o campo
+transverso é nulo, gap positivo, entropia do estado tipo cat perto de um bit,
+correlação longa no lado ordenado e curta no lado desordenado, e o mínimo do
+gap perto de h = 1.
+</p>
+<p>
+Cadeia finita não realiza o infinito. O que ela pode fazer é aproximar. Se
+passar de 10 para 12 sítios não aproximar mais, isso é resultado de tamanho
+finito e será escrito assim.
+</p>
+
+<h1>6 O que este texto não afirma</h1>
+<p>
+Não afirma que zero e infinito são o mesmo número. Não afirma que a cadeia
+de Ising descreve o universo, um buraco negro ou uma consciência. Não afirma
+que a rede neural substitui a solução conhecida de Pfeuty. A dualidade é a
+leitura do ponto em que o gap medido e o alcance medido se encontram. O
+cálculo pode chegar perto desse ponto ou ficar curto. As duas saídas cabem
+no parecer.
+</p>
+
+<h1>Referências</h1>
+<div class="references">
+<p>AMICO, Luigi et al. Entanglement in many-body systems. <strong>Reviews of Modern Physics</strong>, College Park, v. 80, n. 2, p. 517-576, 2008. DOI: 10.1103/RevModPhys.80.517.</p>
+<p>CALABRESE, Pasquale; CARDY, John. Entanglement entropy and conformal field theory. <strong>Journal of Physics A: Mathematical and Theoretical</strong>, Bristol, v. 42, n. 50, 504005, 2009. DOI: 10.1088/1751-8113/42/50/504005.</p>
+<p>CARLEO, Giuseppe; TROYER, Matthias. Solving the quantum many-body problem with artificial neural networks. <strong>Science</strong>, Washington, v. 355, n. 6325, p. 602-606, 2017. DOI: 10.1126/science.aag2302.</p>
+<p>CARRASQUILLA, Juan; MELKO, Roger G. Machine learning phases of matter. <strong>Nature Physics</strong>, London, v. 13, n. 5, p. 431-434, 2017. DOI: 10.1038/nphys4035.</p>
+<p>PFEUTY, Pierre. The one-dimensional Ising model with a transverse field. <strong>Annals of Physics</strong>, New York, v. 57, n. 1, p. 79-90, 1970. DOI: 10.1016/0003-4916(70)90270-8.</p>
+</div>
+
+</main>
+</body>
+</html>
