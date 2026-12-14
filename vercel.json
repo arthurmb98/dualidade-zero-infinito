@@ -10,10 +10,10 @@
     "backend": {
       "root": ".",
       "framework": "fastapi",
-      "entrypoint": "dualidade.api:app",
+      "entrypoint": "app:app",
       "installCommand": "pip install -r requirements-api.txt && pip install -e . --no-deps",
       "functions": {
-        "src/dualidade/api.py": {
+        "app.py": {
           "maxDuration": 30,
           "excludeFiles": "{.venv/**,web/node_modules/**,web/dist/**,tests/**,docs/**}"
         }

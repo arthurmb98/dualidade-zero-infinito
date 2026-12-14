@@ -31,7 +31,7 @@ dualidade-api = "dualidade.api:main"
 where = ["src"]
 
 [tool.vercel]
-entrypoint = "dualidade.api:app"
+entrypoint = "app:app"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
