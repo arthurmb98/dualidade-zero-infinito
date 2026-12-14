@@ -53,9 +53,10 @@ export function ExperimentsPage() {
     <section className="mx-auto max-w-5xl px-6 py-14">
       <h1 className="text-4xl">Experimentos</h1>
       <p className="mt-4 max-w-2xl text-muted">
-        Quatro tamanhos, o mesmo intervalo de campo. A linha tracejada marca h/J = 1. A cadeia
-        de {summary.best.n} sítios é a que deixou as duas faces mais perto desse valor: gap em{' '}
-        {format(summary.best.h_gap)}, alcance em {format(summary.best.h_xi)}.
+        Quatro tamanhos, o mesmo intervalo de campo. A linha tracejada marca h/J = 1. O gap
+        desce e o alcance sobe em direção a ela. A cadeia de {summary.best.n} sítios é a que
+        deixou as duas faces mais perto: gap em {format(summary.best.h_gap)}, alcance em{' '}
+        {format(summary.best.h_xi)}.
       </p>
       <div className="mt-10 space-y-8">
         {charts.map((chart) => (

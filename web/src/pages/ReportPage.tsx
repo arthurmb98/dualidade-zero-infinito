@@ -26,10 +26,10 @@ export function ReportPage() {
     <section className="mx-auto max-w-3xl px-6 py-14">
       <h1 className="text-4xl">Parecer</h1>
       <p className="mt-4 leading-relaxed text-muted">
-        Dentro da busca declarada, a cadeia de {best.n} sítios é o melhor retrato da dualidade.
-        O campo do menor gap ficou em {format(best.h_gap)} e o campo do maior alcance em{' '}
-        {format(best.h_xi)}. A distância somada até h/J = 1 é {format(best.distance_to_known)}.
-        As duas faces se aproximam do valor conhecido conforme a cadeia cresce.
+        Dentro da busca, a cadeia de {best.n} sítios é o melhor retrato. O campo do menor gap
+        ficou em {format(best.h_gap)} e o campo do maior alcance em {format(best.h_xi)}. A
+        distância somada até h/J = 1 é {format(best.distance_to_known)}. As duas faces se
+        aproximam do valor conhecido conforme a cadeia cresce.
       </p>
       <table className="mt-8 w-full text-left text-sm">
         <thead className="text-xs uppercase tracking-widest text-muted">
@@ -64,6 +64,13 @@ export function ReportPage() {
         {format(best.h_entropy_slope)}. Ela não é um terceiro máximo colado no crítico: no lado
         ordenado o estado tipo cat já carrega cerca de um bit. O texto impresso deste parecer
         está ao lado do projeto, em docs.
+      </p>
+      <h2 className="mt-10 text-2xl">Como a analogia relê o número</h2>
+      <p className="mt-3 leading-relaxed text-muted">
+        A imagem do mínimo de um átomo e a do centro de um buraco negro não acrescentam outro
+        resultado. Elas ajudam a guardar o que a tabela já mostra: uma escala que encolhe, o
+        gap, e outra que cresce, o alcance, próximas do mesmo campo. O fenômeno medido é o da
+        cadeia no estado de menor energia.
       </p>
       <h2 className="mt-10 text-2xl">O que fica para depois</h2>
       <p className="mt-3 leading-relaxed text-muted">

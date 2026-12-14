@@ -6,7 +6,11 @@ import { Button } from '@/components/ui/button'
 const terms = [
   {
     name: 'Zero absoluto',
-    text: 'Aqui não é um termômetro. É o estado fundamental: o de menor energia, sem banho térmico.',
+    text: 'Neste estudo, o estado de menor energia, sem temperatura misturando os níveis. É o regime em que o gap e o alcance são medidos.',
+  },
+  {
+    name: 'Analogia',
+    text: 'A imagem do mínimo de um átomo e a do centro de um buraco negro. Servem para explicar a dualidade entre uma escala que encolhe e outra que cresce. Não são objetos do cálculo.',
   },
   {
     name: 'Face do zero',

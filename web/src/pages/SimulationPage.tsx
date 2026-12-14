@@ -57,8 +57,11 @@ export function SimulationPage() {
     <section className="mx-auto max-w-3xl px-6 py-14">
       <h1 className="text-4xl">Simulação</h1>
       <p className="mt-4 text-muted">
-        A cadeia de 8 sítios percorre o campo. A cor sobe com a chance de o spin apontar para
-        cima. O desenho usa um campo longitudinal fraco. Gap e alcance vêm do estado simétrico.
+        A cadeia de 8 sítios percorre o campo. Longe de 1, a fileira está ordenada ou cada
+        seta esquece o vizinho. Perto de 1, o gap encolhe e o alcance cresce: é a dualidade
+        que a analogia do mínimo e do imenso só ajuda a visualizar. A cor sobe com a chance
+        de o spin apontar para cima. O desenho usa um campo longitudinal fraco. Gap e alcance
+        vêm do estado simétrico.
       </p>
       <Chain probabilities={frame.p_up} />
       <label className="mt-2 block text-sm text-muted">

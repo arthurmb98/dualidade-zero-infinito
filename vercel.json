@@ -1,0 +1,27 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "services": {
+    "frontend": {
+      "root": "web",
+      "framework": "vite",
+      "buildCommand": "npm run build",
+      "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+    },
+    "backend": {
+      "root": ".",
+      "framework": "fastapi",
+      "entrypoint": "dualidade.api:app",
+      "installCommand": "pip install -r requirements-api.txt && pip install -e . --no-deps",
+      "functions": {
+        "src/dualidade/api.py": {
+          "maxDuration": 30,
+          "excludeFiles": "{.venv/**,web/node_modules/**,web/dist/**,tests/**,docs/**}"
+        }
+      }
+    }
+  },
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": { "service": "backend" } },
+    { "source": "/(.*)", "destination": { "service": "frontend" } }
+  ]
+}

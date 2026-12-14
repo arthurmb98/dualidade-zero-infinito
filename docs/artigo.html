@@ -78,12 +78,12 @@ th, td { border: 1px solid #777; padding: 5px 6px; text-align: center; }
 
 <h1>Resumo</h1>
 <p>
-Este artigo lê uma frase como uma medida. No zero absoluto, entendido aqui
-como o estado de menor energia, a cadeia de Ising com campo transverso tem um
-ponto em que duas coisas acontecem juntas: o gap de excitação vai a zero e o
-alcance da correlação vai ao infinito. As duas frases nomeiam o mesmo lugar.
-Uma é a face do zero. A outra é a face do infinito. O número zero não é o
-número infinito. O que se testa é a coincidência dos dois campos.
+No estado de menor energia da cadeia de Ising com campo transverso, duas
+escalas se aproximam do mesmo campo: o gap de excitação tende a zero e o
+alcance da correlação tende a crescer sem um fim dentro da cadeia. Uma é a
+face do zero. A outra é a face do infinito. O número zero não é o número
+infinito. O que se testa é a coincidência dos dois campos. Uma analogia de
+escalas, o mínimo e o imenso, só ajuda a nomear essa dualidade.
 </p>
 <p>
 A cadeia periódica foi diagonalizada no setor par para 6, 8, 10 e 12 sítios,
@@ -100,13 +100,13 @@ ordenado já carrega cerca de um bit.
 
 <h1>1 Introdução</h1>
 <p>
-Há uma ideia que este trabalho toma como eixo e se recusa a deixar solta: o
-zero absoluto é como o infinito. No uso comum, zero absoluto é uma temperatura.
-Aqui a temperatura não entra. O regime frio é o estado fundamental, aquele em
-que não há banho térmico para misturar níveis. Nesse estado, uma escala pode
-sumir enquanto outra estoura. Se as duas coisas marcam o mesmo campo, a frase
-ganha um sentido calculável. Se marcam campos diferentes, a frase fica como
-imagem e o número a corrige.
+A proposta parte de uma analogia, não de uma tese a afirmar. No uso comum,
+zero absoluto é uma temperatura. Aqui a temperatura não entra. O regime frio
+é o estado fundamental, aquele em que não há banho térmico para misturar
+níveis. Nesse estado, uma escala pode sumir enquanto outra cresce. A ideia
+filosófica é que esses dois movimentos podem ser duas faces do mesmo ponto,
+como se o muito pequeno e o muito concentrado fossem leituras de um limite.
+O cálculo pergunta se, neste modelo, os dois campos coincidem.
 </p>
 <p>
 O sistema escolhido é a cadeia de Ising com campo transverso, cuja solução
@@ -114,7 +114,7 @@ exata no limite de muitos sítios coloca o ponto crítico em h/J = 1
 (PFEUTY, 1970). De um lado desse ponto os vizinhos se seguram e a correlação
 guarda um platô. Do outro, cada spin responde ao campo e esquece o vizinho
 depressa. No meio, a influência não encontra uma distância em que possa
-terminar. É esse meio que a frase chama de encontro entre o zero e o infinito.
+terminar. É esse meio que a analogia chama de encontro entre o zero e o infinito.
 </p>
 <p>
 O emaranhamento acompanha a leitura, sem substituí-la. A entropia de von
@@ -136,7 +136,27 @@ conhece o campo e a entropia. A rede só responde se as correlações de curto
 alcance carregam esses dois números melhor do que uma reta.
 </p>
 
-<h1>2 O modelo</h1>
+<h1>2 Uma imagem para entrar no problema</h1>
+<p>
+A ideia que organiza a proposta é uma dualidade de escalas. Para explicá-la
+antes da conta, serve uma analogia, e só uma analogia. O quanto mínimo de um
+átomo é o menor pedaço com que a matéria ainda se deixa contar. O centro de
+um buraco negro é a imagem de um ponto em que uma massa imensa se concentra
+até a escala perder o chão. O muito pequeno e o muito concentrado ajudam o
+leitor a pensar em dois extremos que podem ser lidos juntos. Nenhum dos dois
+é objeto deste cálculo.
+</p>
+<p>
+Na cadeia, o papel da escala que encolhe é o gap, a energia entre o estado
+fundamental e a primeira excitação do mesmo setor. O papel da escala que
+cresce é o comprimento de correlação da parte que ainda decai. Zero absoluto,
+neste texto, nomeia o estado de menor energia, sem temperatura. É nesse
+regime que a dualidade fica disponível para medida: as duas escalas podem
+apontar para o mesmo campo, h/J = 1. A imagem diz o que se procura. A tabela
+diz o que foi achado.
+</p>
+
+<h1>3 O modelo</h1>
 <p>
 A hamiltoniana da cadeia periódica de N sítios é
 </p>
@@ -160,17 +180,17 @@ par é montado direto: cada vetor da base é a combinação simétrica de uma
 configuração de spins e da configuração com todos os spins invertidos.
 </p>
 
-<h1>3 O que se mede</h1>
-<h2>3.1 Gap</h2>
+<h1>4 O que se mede</h1>
+<h2>4.1 Gap</h2>
 <p>
 O gap é a diferença entre os dois menores autovalores do setor par. Em cada
 tamanho, o campo do menor gap, ao longo da grade, é a face do zero.
 </p>
-<h2>3.2 Alcance</h2>
+<h2>4.2 Alcance</h2>
 <p>
 A correlação C(r) = &lt;Z<sub>0</sub> Z<sub>r</sub>&gt; é lida no estado
 fundamental simétrico. No lado ordenado ela fica quase plana: isso é ordem, uma
-constante, não um alcance infinito. O infinito desta frase é o comprimento da
+constante, não um alcance infinito. O infinito desta leitura é o comprimento da
 parte que ainda decai. Para isolá-la, subtrai-se o valor de C no ponto mais
 distante do anel, C(N/2). O que sobra entra na transformada
 </p>
@@ -184,14 +204,14 @@ quando a razão dentro da raiz é maior que um. Se a correlação é plana, a so
 é nula e o alcance conectado é curto. O campo do maior &xi; é a face do
 infinito.
 </p>
-<h2>3.3 Entropia</h2>
+<h2>4.3 Entropia</h2>
 <p>
 A entropia é a de von Neumann da matriz reduzida dos primeiros N/2 sítios,
 em bits (CALABRESE; CARDY, 2009). Além do valor, registra-se o campo em que
 a entropia varia mais depressa ao longo da grade. Esse campo é a testemunha
 da passagem, não uma terceira definição do crítico.
 </p>
-<h2>3.4 A rede</h2>
+<h2>4.4 A rede</h2>
 <p>
 Cada amostra é um campo de uma cadeia. A entrada são C(1), C(2), C(3) e a
 magnetização transversal &lt;X<sub>0</sub>&gt;. A saída são o campo e a
@@ -204,8 +224,8 @@ erro no campo é repetida por 1200 épocas. Fica o menor erro, se ele for
 menor que o da reta.
 </p>
 
-<h1>4 Resultados</h1>
-<h2>4.1 As duas faces</h2>
+<h1>5 Resultados</h1>
+<h2>5.1 As duas faces</h2>
 <p>
 A Figura 1 mostra as duas curvas. O gap abre nos extremos e desce junto de
 h = 1. O poço fica mais fundo quando a cadeia cresce: em N = 12 o mínimo
@@ -250,7 +270,7 @@ critério declarado antes de olhar o número, é N = 12. A face do alcance
 continua mais longe de 1 do que a face do gap: 0,150 contra 0,025. O artigo
 não arredonda esse resto.
 </p>
-<h2>4.2 A entropia</h2>
+<h2>5.2 A entropia</h2>
 <p>
 A maior variação da entropia da metade da cadeia, nesta grade, ficou em
 h = 1,113 para todos os tamanhos. Não andou com N. No lado ordenado a
@@ -260,7 +280,7 @@ como crítico vai parar no lado ordenado, por causa do bit do estado tipo cat,
 e vai errar o ponto de Pfeuty. A entropia serve aqui como testemunha de que
 há uma passagem, e o texto recusa usá-la como terceira face colada em h = 1.
 </p>
-<h2>4.3 A rede e a reta</h2>
+<h2>5.3 A rede e a reta</h2>
 <p>
 A Tabela 2 lista o erro absoluto médio no campo, no quarto das amostras que
 não entrou no treino. A linha de base erra 0,0121 no campo e 0,0325 na
@@ -304,14 +324,19 @@ correlações locais e a magnetização transversal já carregam o campo com err
 menor que o de uma reta.
 </p>
 
-<h1>5 Discussão</h1>
+<h1>6 Discussão</h1>
 <p>
-A frase inicial sobrevive ao número, com um limite escrito ao lado. O zero
-do gap e o infinito do alcance não são o mesmo algarismo. São dois campos
-que, quando a cadeia cresce de 6 para 12 sítios, andam um em direção ao
-outro e ambos em direção a 1. Isso é o que a dualidade pedia neste modelo.
-O resto de 0,175 em N = 12 é tamanho finito, visível sobretudo na face do
-alcance, que ainda senta em 1,150.
+O zero do gap e o infinito do alcance não são o mesmo algarismo. São dois
+campos que, quando a cadeia cresce de 6 para 12 sítios, andam um em direção
+ao outro e ambos em direção a 1. É essa aproximação que a dualidade pedia
+neste modelo. O resto de 0,175 em N = 12 é tamanho finito, visível sobretudo
+na face do alcance, que ainda senta em 1,150.
+</p>
+<p>
+Lida de volta pela analogia de abertura, a Tabela 1 mostra uma escala que
+encolhe e outra que cresce se aproximando do mesmo campo. A imagem do mínimo
+de um átomo e a do centro de um buraco negro só ajudam a guardar esse
+desenho. O fenômeno medido continua sendo o da cadeia.
 </p>
 <p>
 O passo da grade é 0,025. Parte da posição 0,975 e 1,150 pode ser o campo
@@ -337,22 +362,27 @@ tiraria esse bit e deixaria ver o crescimento logarítmico do crítico
 seguinte, não como resultado.
 </p>
 
-<h1>6 Conclusão</h1>
+<h1>7 Conclusão</h1>
 <p>
 No estado fundamental da cadeia de Ising com campo transverso, o campo do
 menor gap no setor par e o campo do maior alcance da correlação conectada se
 aproximam de h = 1 quando a cadeia cresce de 6 para 12 sítios. Em N = 12 os
-valores são 0,975 e 1,150, e a distância somada até 1 é 0,175. Essa
-aproximação é o sentido calculável da frase que abre o trabalho: no zero
-absoluto, o desaparecimento do gap e o estouro do alcance são as duas faces
-do mesmo ponto.
+valores são 0,975 e 1,150, e a distância somada até 1 é 0,175. No estado
+fundamental, o encolhimento do gap e o crescimento do alcance apontam para
+o mesmo ponto.
 </p>
 <p>
 A rede de largura 128, retreinada por 1200 épocas, lê o campo com erro
 0,00429, contra 0,0121 da regressão linear, num recorte de curvas suaves. A
-entropia da metade da cadeia marca a passagem por volta de h = 1,113 e não
-deve ser lida pelo seu máximo. Nada disso identifica o número zero com o
-número infinito, nem estende a cadeia a um enunciado sobre o universo.
+entropia da metade da cadeia marca a passagem por volta de h = 1,113. O máximo
+dela fica no lado ordenado, cerca de um bit, e por isso a entropia testemunha
+a passagem sem ocupar o lugar das duas faces.
+</p>
+<p>
+A analogia com que o texto abriu serve, no fim, para reler esse número. Uma
+escala que encolhe e outra que cresce aproximam-se do mesmo lugar quando a
+cadeia aumenta. É nesse sentido que a imagem do mínimo e do imenso conversa
+com o resultado. O estudo permanece o da cadeia de Ising no estado fundamental.
 </p>
 
 <h1>Referências</h1>

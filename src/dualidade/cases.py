@@ -32,9 +32,9 @@ def case_texts(best_n: int, h_gap: float, h_xi: float) -> list[dict[str, str]]:
             "body": (
                 f"Na cadeia de {best_n} sítios que melhor se aproximou do valor conhecido, "
                 "as duas faces se encontram aqui. O gap é o menor da varredura. O alcance da "
-                "parte que decai é o maior. Zero e infinito, no sentido deste cálculo, são esse "
-                "mesmo lugar visto por duas medidas. A cadeia ainda é finita, então o infinito "
-                "aparece como um alcance que cresce com o tamanho, não como um número sem fim."
+                "parte que decai é o maior. Uma analogia útil é a de uma escala que encolhe "
+                "e outra que cresce até ocupar a fileira. A cadeia ainda é finita, então esse "
+                "alcance aparece como um comprimento que aumenta com o tamanho."
             ),
         },
         {

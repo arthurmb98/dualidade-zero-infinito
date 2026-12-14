@@ -19,8 +19,9 @@ export function CasesPage() {
     <section className="mx-auto max-w-3xl px-6 py-14">
       <h1 className="text-4xl">Casos</h1>
       <p className="mt-4 text-muted">
-        O mesmo hamiltoniano, três jeitos de a cadeia se organizar. O caso crítico usa os campos
-        que a busca de fato encontrou.
+        Três regimes da mesma cadeia. No crítico, o gap é mínimo e o alcance é máximo. Os
+        campos desse caso são os que a busca encontrou. A imagem de uma escala que encolhe e
+        outra que cresce só ajuda a nomear esse encontro.
       </p>
       <div className="mt-10 space-y-4">
         {cases.map((item) => (
