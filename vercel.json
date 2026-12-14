@@ -11,7 +11,7 @@
       "root": ".",
       "framework": "fastapi",
       "entrypoint": "app:app",
-      "installCommand": "pip install -r requirements-api.txt && pip install -e . --no-deps",
+      "installCommand": "pip install -r requirements-api.txt",
       "functions": {
         "app.py": {
           "maxDuration": 30,
